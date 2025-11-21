@@ -1,73 +1,92 @@
-# React + TypeScript + Vite
+# Quotes App — React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Small quote manager built with React, TypeScript and Vite. Allows adding, storing (localStorage) and browsing quotes.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js 18+ (Windows)
+- npm (or yarn/pnpm)
 
-## React Compiler
+## Quick setup (Windows)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install dependencies
+   - npm:
+     ```
+     npm install
+     ```
+2. Start dev server
 
-## Expanding the ESLint configuration
+   ```
+   npm run dev
+   ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+   Open the URL printed by Vite (usually http://localhost:5173).
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+3. Build for production
+   ```
+   npm run build
+   ```
+   Preview the production build:
+   ```
+   npm run preview
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+(If your project uses a different package manager, replace npm with yarn or pnpm.)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Useful scripts
+
+(These are the common scripts — check your package.json for exact names.)
+
+- npm run dev — start dev server (HMR)
+- npm run build — build production bundle
+- npm run preview — locally preview the production build
+- npm run lint — run linters (if configured)
+- npm run test — run unit tests (if configured)
+- npm run format — format code (if configured)
+
+## Project structure (important files)
+
+- src/App.tsx — app root, initial quotes and top-level state
+- src/components/Header.tsx — header component (prop: count: number)
+- src/components/Form.tsx — form to add quotes (props: onAddQuote, onReset)
+- src/components/Quotes.tsx — quotes carousel/list (props: quotes, onReset)
+- src/img — static images (background referenced in App.tsx)
+
+## Type info & props (quick reference)
+
+- Quote type: { author: string; text: string }
+- onAddQuote: (quote: Quote) => void — callback to add a quote
+- onReset: () => void — callback to reset to default quotes
+
+## LocalStorage & troubleshooting
+
+- Quotes persist in browser localStorage under the key `quotes`. To reset manually:
+  1. Open DevTools → Application → Local Storage → select the site.
+  2. Delete the `quotes` key.
+- Or call the provided reset button in the UI (if wired up).
+
+## Styling
+
+- Tailwind CSS utilities used in components (classes like w-4/5, mx-auto, etc.). Adjust classes in components to change layout.
+
+## Recommended TypeScript checks
+
+If you add or change types, restart the TS server in your editor. Install types if missing:
+
+```
+npm install --save-dev typescript @types/react @types/react-dom
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Notes / tips
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Prefer controlled inputs in Form.tsx (use useState for each input) to avoid browser autofill/retained values.
+- When updating state arrays, use the functional updater: setQuotes(prev => [...prev, newQuote]) to avoid stale state.
+- To append at the end: setQuotes(prev => [...prev, newQuote]); to prepend: setQuotes(prev => [newQuote, ...prev]).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Contributing
+
+Fork, branch, and open a PR. Keep changes focused and add tests where relevant.
+
+## License
+
+Specify a license for your project (e.g. MIT) or remove this section.

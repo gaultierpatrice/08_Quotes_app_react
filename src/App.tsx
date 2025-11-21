@@ -33,10 +33,10 @@ function App() {
 
   return (
     <>
-      <div className="bg-[url('/src/img/quote-app-background.jpg')] bg-no-repeat bg-cover flex flex-col items-center h-screen text-xl">
+      <div className="bg-[url('/src/img/quote-app-background.jpg')] bg-no-repeat bg-cover flex flex-col items-center h-screen min-h-0 text-xl">
         <Header count={quotes.length} />
-        <Form onAddQuote={addQuote} onReset={resetQuotes} />
         <Quotes quotes={quotes} onReset={resetQuotes} />
+        <Form onAddQuote={addQuote} onReset={resetQuotes} />
       </div>
     </>
   );
